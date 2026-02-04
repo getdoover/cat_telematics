@@ -20,15 +20,9 @@ This Doover cloud processor integrates with the CAT VisionLink telematics API to
 - Fuel level (%)
 - Fuel consumption (24h and cumulative)
 
+<br/>
+
 ## Getting Started
-
-### Installation
-
-This processor can be installed onto devices through the Doover platform or managed via the Doover CLI.
-
-```bash
-doover app publish --profile dv2
-```
 
 ### Configuration
 
@@ -41,12 +35,16 @@ doover app publish --profile dv2
 | **Machine Model** | Equipment model (e.g., "D11T", "789C") | Yes |
 | **Machine Serial Number** | Equipment serial number | Yes |
 
+<br/>
+
 ### Schedule Configuration
 
 The processor uses a schedule trigger. Configure it with:
 - Rate expressions: `rate(30 minutes)`, `rate(1 hour)`
 - Cron expressions: `cron(0 */30 * * ? *)`
 - Disabled: `disabled`
+
+<br/>
 
 ## API Reference
 
@@ -57,6 +55,8 @@ The processor uses a schedule trigger. Configure it with:
 | `https://fedlogin.cat.com/as/token.oauth2` | OAuth 2.0 token endpoint |
 | `https://services.cat.com/telematics/iso15143/fleet/1` | Fleet overview |
 | `https://services.cat.com/telematics/iso15143/fleet/equipment/makeModelSerial/{make}/{model}/{serial}` | Specific equipment data |
+
+<br/>
 
 ### Data Structure
 
@@ -72,6 +72,8 @@ The API returns ISO 15143-compliant JSON with the following fields:
 | `FuelUsed` | Cumulative fuel consumption (litres) |
 | `FuelUsedLast24` | Fuel used in last 24 hours (litres) |
 
+<br/>
+
 ## UI Elements
 
 | Element | Type | Description |
@@ -83,61 +85,14 @@ The API returns ISO 15143-compliant JSON with the following fields:
 | **Fuel Level** | Gauge | Fuel percentage with color ranges |
 | **Location** | Location | GPS coordinates (hidden) |
 
-## Development
-
-### Prerequisites
-
-- Python 3.13+
-- uv package manager
-
-### Setup
-
-```bash
-# Install dependencies
-uv sync
-
-# Run tests
-uv run pytest tests/
-
-# Build deployment package
-./build.sh
-```
-
-### Project Structure
-
-```
-cat_visionlink/
-├── src/cat_visionlink/
-│   ├── __init__.py        # Lambda handler entry point
-│   ├── application.py     # Main processor logic
-│   ├── app_config.py      # Configuration schema
-│   ├── app_ui.py          # UI components
-│   └── cat_api.py         # CAT VisionLink API client
-├── tests/
-│   └── test_imports.py    # Import tests
-├── build.sh               # Build script for deployment
-├── doover_config.json     # Processor metadata
-└── pyproject.toml         # Python dependencies
-```
-
-### Building for Deployment
-
-Run the build script to create the deployment package:
-
-```bash
-./build.sh
-```
-
-This creates `package.zip` which can be published with:
-
-```bash
-doover app publish --profile dv2
-```
+<br/>
 
 ## Need Help?
 
 - Email: support@doover.com
 - [Doover Documentation](https://docs.doover.com)
+
+<br/>
 
 ## Version History
 
@@ -146,6 +101,8 @@ doover app publish --profile dv2
 - OAuth 2.0 authentication with CAT VisionLink
 - Scheduled equipment telemetry retrieval
 - UI with fuel gauge and status indicators
+
+<br/>
 
 ## License
 
