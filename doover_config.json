@@ -1,94 +1,95 @@
 {
-    "deployment_package_dir": "processor/",
-    "processor_deployments" : {
-        "processors" : [
-            {
-                "name" : "message_processor",
-                "processor_package_dir" : "processor/"
-            }
-        ],
-        "tasks" : [
-            {
-                "name" : "fetch_uplink",
-                "processor_name" : "message_processor",
-                "task_config" : {
-                    "message_type": "FETCH"
+    "cat_visionlink": {
+        "key": "cat-visionlink-processor",
+        "name": "cat_visionlink",
+        "display_name": "CAT VisionLink",
+        "type": "PRO",
+        "visibility": "PUB",
+        "allow_many": true,
+        "description": "CAT VisionLink telematics integration processor",
+        "long_description": "README.md",
+        "icon_url": "https://brandlogos.net/wp-content/uploads/2022/09/cat-logo_brandlogos.net_tl5q3.png",
+        "depends_on": [],
+        "owner_org_key": "",
+        "handler": "src.cat_visionlink.processor.target",
+        "lambda_config": {
+            "Runtime": "python3.13",
+            "Timeout": 300,
+            "MemorySize": 128,
+            "Handler": "src.cat_visionlink.processor.target"
+        },
+        "config_schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "",
+            "title": "CAT VisionLink Configuration",
+            "type": "object",
+            "properties": {
+                "cat_api_id": {
+                    "title": "CAT API Client ID",
+                    "x-name": "cat_api_id",
+                    "x-hidden": false,
+                    "type": "string",
+                    "description": "OAuth client ID for CAT VisionLink API"
                 },
-                "min_time_between_invocations" : 1800,
-                "subscriptions" : [
-                    {
-                        "channel_name" : "trigger_fetch",
-                        "is_active" : true
-                    }
-                ]
+                "cat_api_secret": {
+                    "title": "CAT API Client Secret",
+                    "x-name": "cat_api_secret",
+                    "x-hidden": false,
+                    "type": "string",
+                    "description": "OAuth client secret for CAT VisionLink API"
+                },
+                "machine_make": {
+                    "title": "Machine Make",
+                    "x-name": "machine_make",
+                    "x-hidden": false,
+                    "type": "string",
+                    "description": "Equipment manufacturer (e.g., CAT)"
+                },
+                "machine_model": {
+                    "title": "Machine Model",
+                    "x-name": "machine_model",
+                    "x-hidden": false,
+                    "type": "string",
+                    "description": "Equipment model (e.g., D11T)"
+                },
+                "machine_serial_number": {
+                    "title": "Machine Serial Number",
+                    "x-name": "machine_serial_number",
+                    "x-hidden": false,
+                    "type": "string",
+                    "description": "Equipment serial number"
+                }
             },
-            {
-                "name" : "on_uplink",
-                "processor_name" : "message_processor",
-                "task_config" : {
-                    "message_type": "UPLINK"
-                },
-                "subscriptions" : [
-                    {
-                        "channel_name" : "uplink_recv",
-                        "is_active" : true
-                    }
-                ]
-            },
-            {
-                "name" : "on_downlink",
-                "processor_name" : "message_processor",
-                "task_config" : {
-                    "message_type": "DOWNLINK"
-                },
-                "subscriptions" : [
-                    {
-                        "channel_name" : "ui_cmds",
-                        "is_active" : true
-                    }
-                ]
-            },
-            {
-                "name" : "on_deploy",
-                "processor_name" : "message_processor",
-                "task_config" : {
-                    "message_type": "DEPLOY"
-                },
-                "subscriptions" : [
-                    {
-                        "channel_name" : "deployments",
-                        "is_active" : true
-                    }
-                ]
-            }
-        ]
-    },
-    "deployment_channel_messages" : [
-        {
-            "channel_name" : "ui_cmds",
-            "channel_message" : {
-                "cmds" : {}
-            }
+            "additionalElements": true,
+            "required": [
+                "cat_api_id",
+                "cat_api_secret",
+                "machine_make",
+                "machine_model",
+                "machine_serial_number"
+            ]
         },
-        {
-            "channel_name" : "ui_state",
-            "channel_message" : {
-                "state" : null
-            }
+        "processor_deployments": {
+            "tasks": [
+                {
+                    "id": "FETCH",
+                    "name": "fetch_data",
+                    "schedule": "rate(30 minutes)"
+                }
+            ],
+            "channel_subscriptions": []
         },
-        {
-            "channel_name" : "deployments",
-            "channel_message" : {
-                "new_deployment" : true
-            }
-        },
-        {
-            "channel_name" : "uplink_recv",
-            "channel_message" : {}
-        },
-        {
-            "channel_name" : "trigger_fetch",
-            "channel_message" : {}
-        }
-    ]
+        "id": "144776429668712456",
+        "owner_org_id": null,
+        "organisation_id": null,
+        "code_repo_id": null,
+        "container_registry_profile_id": null,
+        "repo_branch": "main",
+        "image_name": null,
+        "banner_url": null,
+        "staging_config": {},
+        "export_config_command": null,
+        "run_command": null,
+        "lambda_arn": null
+    }
 }
