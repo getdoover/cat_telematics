@@ -5,7 +5,7 @@ description = "CAT VisionLink telematics integration processor for Doover"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "pydoover>=0.4.13",
+    "pydoover>=0.4.18",
     "httpx>=0.28.0",
 ]
 
@@ -16,8 +16,14 @@ export-config = "cat_visionlink.app_config:export"
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.pytest.ini_options]
+addopts = "--ignore=package --ignore=packages_export"
+
 [dependency-groups]
 dev = [
     "pytest>=8.3.5",
     "pytest-asyncio>=0.26.0",
 ]
+
+[tool.uv.sources]
+pydoover = { git = "https://github.com/getdoover/pydoover", branch = "doover-2" }

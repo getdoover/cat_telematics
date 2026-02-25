@@ -1,37 +1,40 @@
+from typing import TYPE_CHECKING
+
 from pydoover import ui
+
+if TYPE_CHECKING:
+    from .app_config import CatVisionlinkConfig
 
 
 class CatVisionlinkUI:
-    def __init__(self):
+    def __init__(self, config: "CatVisionlinkConfig"):
         # Status
-        self.status_icon = ui.StatusIcon("status_icon")
-        self.engine_on = ui.BooleanVariable("engine_on", "Engine Running")
-        self.last_updated = ui.DateTimeVariable("last_updated", "Last Data Update")
-
-        # Location (hidden from main view, used for tracking)
-        self.location = ui.Location("location", hidden=True)
+        # self.status_icon = ui.StatusIcon("status_icon")
+        self.engine_on = ui.BooleanVariable("engine_on", "Engine Running", icon="engine")
+        # self.last_updated = ui.DateTimeVariable("last_updated", "Last Data Update")
 
         # Equipment metrics
         self.run_hours = ui.NumericVariable(
             "run_hours",
             "Engine Hours",
             precision=1,
-            unit="hrs",
+            units="hrs",
+            icon="clock"
         )
         self.odometer = ui.NumericVariable(
             "odometer",
             "Odometer",
             precision=1,
-            unit="km",
+            units="km",
+            icon="road",
         )
 
-        # Fuel submodule
-        self.fuel = ui.Submodule("fuel", "Fuel")
         self.fuel_level = ui.NumericVariable(
             "fuel_level",
             "Fuel Level",
             precision=0,
-            unit="%",
+            units="%",
+            icon="gas-pump",
             display_type="radialGauge",
             ranges=[
                 ui.Range("Low", 0, 20, ui.Colour.red),
@@ -42,35 +45,32 @@ class CatVisionlinkUI:
         self.fuel_used_24h = ui.NumericVariable(
             "fuel_used_24h",
             "Fuel Used (24h)",
-            precision=1,
-            unit="L",
+            precision=0,
+            units="L",
+            icon="gas-pump",
         )
         self.fuel_used_total = ui.NumericVariable(
             "fuel_used_total",
             "Cumulative Fuel",
             precision=0,
-            unit="L",
+            units="L",
+            icon="gas-pump",
         )
-        self.fuel.add_children(self.fuel_level, self.fuel_used_24h, self.fuel_used_total)
 
-        # Connection info
-        self.connection_info = ui.ConnectionInfo(
-            "connection_info",
-            connection_type="periodic",
-            connection_period=1800,
-            allowed_misses=48,
-        )
 
     def fetch(self):
         return (
-            self.status_icon,
+            # self.status_icon,
             self.engine_on,
-            self.last_updated,
-            self.location,
+            # self.last_updated,
+            # self.location,
             self.run_hours,
             self.odometer,
-            self.fuel,
-            self.connection_info,
+            # self.fuel,
+            # self.connection_info,
+            self.fuel_level,
+            self.fuel_used_24h,
+            self.fuel_used_total,
         )
 
     def update(
@@ -85,19 +85,19 @@ class CatVisionlinkUI:
         fuel_used_total: float | None = None,
         last_updated: float | None = None,
     ):
-        # Update status icon based on engine state
-        if engine_running is True:
-            self.status_icon.update("on")
-        elif engine_running is False:
-            self.status_icon.update("off")
-        else:
-            self.status_icon.update("idle")
+        # # Update status icon based on engine state
+        # if engine_running is True:
+        #     self.status_icon.update("on")
+        # elif engine_running is False:
+        #     self.status_icon.update("off")
+        # else:
+        #     self.status_icon.update("idle")
 
         if engine_running is not None:
             self.engine_on.update(engine_running)
 
-        if latitude is not None and longitude is not None:
-            self.location.update(latitude, longitude, 0)
+        # if latitude is not None and longitude is not None:
+        #     self.location.update(latitude, longitude, 0)
 
         if run_hours is not None:
             self.run_hours.update(run_hours)
@@ -114,6 +114,6 @@ class CatVisionlinkUI:
         if fuel_used_total is not None:
             self.fuel_used_total.update(fuel_used_total)
 
-        if last_updated is not None:
-            self.last_updated.update(last_updated)
-            self.connection_info.update(last_updated)
+        # if last_updated is not None:
+        #     self.last_updated.update(last_updated)
+        #     # self.connection_info.update(last_updated)

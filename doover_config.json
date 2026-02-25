@@ -11,53 +11,86 @@
         "icon_url": "https://brandlogos.net/wp-content/uploads/2022/09/cat-logo_brandlogos.net_tl5q3.png",
         "depends_on": [],
         "owner_org_key": "",
-        "handler": "src.cat_visionlink.processor.target",
+        "handler": "src.cat_visionlink.handler",
         "lambda_config": {
             "Runtime": "python3.13",
             "Timeout": 300,
             "MemorySize": 128,
-            "Handler": "src.cat_visionlink.processor.target"
+            "Handler": "src.cat_visionlink.handler"
         },
         "config_schema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "$id": "",
-            "title": "CAT VisionLink Configuration",
+            "title": "Application Config",
             "type": "object",
             "properties": {
+                "hide_ui": {
+                    "title": "Hide UI",
+                    "x-name": "hide_ui",
+                    "x-hidden": false,
+                    "type": [
+                        "boolean",
+                        "null"
+                    ],
+                    "x-required": false,
+                    "description": "Hide the UI.",
+                    "default": false,
+                    "x-position": 0
+                },
                 "cat_api_id": {
-                    "title": "CAT API Client ID",
+                    "title": "CAT API ID",
                     "x-name": "cat_api_id",
                     "x-hidden": false,
                     "type": "string",
-                    "description": "OAuth client ID for CAT VisionLink API"
+                    "x-required": true,
+                    "description": "The CAT API ID.",
+                    "x-position": 1
                 },
                 "cat_api_secret": {
-                    "title": "CAT API Client Secret",
+                    "title": "CAT API Secret",
                     "x-name": "cat_api_secret",
                     "x-hidden": false,
                     "type": "string",
-                    "description": "OAuth client secret for CAT VisionLink API"
+                    "x-required": true,
+                    "description": "The CAT API Secret.",
+                    "x-position": 2
                 },
                 "machine_make": {
                     "title": "Machine Make",
                     "x-name": "machine_make",
                     "x-hidden": false,
                     "type": "string",
-                    "description": "Equipment manufacturer (e.g., CAT)"
+                    "x-required": true,
+                    "description": "The machine make.",
+                    "x-position": 3
                 },
                 "machine_model": {
                     "title": "Machine Model",
                     "x-name": "machine_model",
                     "x-hidden": false,
                     "type": "string",
-                    "description": "Equipment model (e.g., D11T)"
+                    "x-required": true,
+                    "description": "The machine model.",
+                    "x-position": 4
                 },
-                "machine_serial_number": {
-                    "title": "Machine Serial Number",
-                    "x-name": "machine_serial_number",
+                "machine_serial": {
+                    "title": "Machine Serial",
+                    "x-name": "machine_serial",
                     "x-hidden": false,
                     "type": "string",
-                    "description": "Equipment serial number"
+                    "x-required": true,
+                    "description": "The machine serial.",
+                    "x-position": 5
+                },
+                "dv_proc_schedules": {
+                    "title": "Schedule",
+                    "x-name": "dv_proc_schedules",
+                    "x-hidden": false,
+                    "format": "doover-schedule",
+                    "type": "string",
+                    "x-required": true,
+                    "description": "Specify a schedule to run this task.",
+                    "x-position": 6
                 }
             },
             "additionalElements": true,
@@ -66,18 +99,9 @@
                 "cat_api_secret",
                 "machine_make",
                 "machine_model",
-                "machine_serial_number"
+                "machine_serial",
+                "dv_proc_schedules"
             ]
-        },
-        "processor_deployments": {
-            "tasks": [
-                {
-                    "id": "FETCH",
-                    "name": "fetch_data",
-                    "schedule": "rate(30 minutes)"
-                }
-            ],
-            "channel_subscriptions": []
         },
         "id": "144776429668712456",
         "owner_org_id": null,

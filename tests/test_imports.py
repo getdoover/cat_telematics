@@ -6,9 +6,9 @@ This ensures all modules are importable.
 
 
 def test_import_processor():
-    from cat_visionlink.processor import target
+    from cat_visionlink.application import CatVisionlinkApplication
 
-    assert target
+    assert CatVisionlinkApplication
 
 
 def test_import_ui():
@@ -25,6 +25,6 @@ def test_import_cat_api():
 
 
 def test_target_export():
-    from cat_visionlink import target
+    from cat_visionlink import CatVisionlinkConfig
 
-    assert target
+    assert CatVisionlinkConfig

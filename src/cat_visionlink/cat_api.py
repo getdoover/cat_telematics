@@ -8,7 +8,7 @@ to the CAT VisionLink telematics system.
 import base64
 import logging
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 
 import httpx
 
@@ -182,7 +182,7 @@ class CatApiClient:
                 try:
                     equipment.last_upload_dt = datetime.strptime(
                         dt_str, "%Y-%m-%dT%H:%M:%SZ"
-                    )
+                    ).replace(tzinfo=timezone.utc)
                 except ValueError:
                     log.warning(f"Could not parse datetime: {dt_str}")
 
