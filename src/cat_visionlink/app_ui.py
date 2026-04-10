@@ -33,7 +33,7 @@ class CatVisionlinkUI(ui.UI, hidden="$config.app().hide_ui"):
         precision=0,
         units="%",
         icon="gas-pump",
-        form=Widget.radial,
+        form=Widget.linear,
         ranges=[
             ui.Range("Low", 0, 20, Colour.red),
             ui.Range("Medium", 20, 50, Colour.orange),
@@ -60,6 +60,7 @@ class CatVisionlinkUI(ui.UI, hidden="$config.app().hide_ui"):
 
 def export():
     from pathlib import Path
+
     CatVisionlinkUI(None, None, None).export(
         Path(__file__).parents[2] / "doover_config.json", "cat_visionlink"
     )

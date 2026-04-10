@@ -27,4 +27,4 @@ dev = [
 ]
 
 [tool.uv.sources]
-pydoover = { path = "/Users/josh/Coding/doover/pydoover" }
+pydoover = { git = "https://github.com/getdoover/pydoover" }
