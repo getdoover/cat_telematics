@@ -9,12 +9,22 @@ def test_import_processor():
     from cat_visionlink.application import CatVisionlinkApplication
 
     assert CatVisionlinkApplication
+    assert CatVisionlinkApplication.config_cls is not None
+    assert CatVisionlinkApplication.tags_cls is not None
+    assert CatVisionlinkApplication.ui_cls is not None
 
 
 def test_import_ui():
     from cat_visionlink.app_ui import CatVisionlinkUI
+    from pydoover.ui import UI
 
-    assert CatVisionlinkUI
+    assert issubclass(CatVisionlinkUI, UI)
+
+
+def test_import_tags():
+    from cat_visionlink.app_tags import CatVisionlinkTags
+
+    assert CatVisionlinkTags
 
 
 def test_import_cat_api():
@@ -24,7 +34,9 @@ def test_import_cat_api():
     assert EquipmentData
 
 
-def test_target_export():
-    from cat_visionlink import CatVisionlinkConfig
+def test_config():
+    from cat_visionlink.app_config import CatVisionlinkConfig
 
-    assert CatVisionlinkConfig
+    schema = CatVisionlinkConfig.to_schema()
+    assert isinstance(schema, dict)
+    assert len(schema["properties"]) > 0

@@ -44,19 +44,19 @@ class CatApiClient:
         self.client_id = client_id
         self.client_secret = client_secret
         self._access_token: str | None = None
-        self._http_client: httpx.Client | None = None
+        self._http_client: httpx.AsyncClient | None = None
 
-    def _get_http_client(self) -> httpx.Client:
+    def _get_http_client(self) -> httpx.AsyncClient:
         if self._http_client is None:
-            self._http_client = httpx.Client(timeout=30.0)
+            self._http_client = httpx.AsyncClient(timeout=30.0)
         return self._http_client
 
-    def close_sync(self):
+    async def close(self):
         if self._http_client is not None:
-            self._http_client.close()
+            await self._http_client.aclose()
             self._http_client = None
 
-    def _get_access_token(self) -> str:
+    async def _get_access_token(self) -> str:
         """Retrieve OAuth 2.0 access token using client credentials flow."""
         if self._access_token:
             return self._access_token
@@ -65,7 +65,7 @@ class CatApiClient:
         encoded_credentials = base64.b64encode(credentials.encode()).decode()
 
         client = self._get_http_client()
-        response = client.post(
+        response = await client.post(
             TOKEN_URL,
             headers={
                 "Authorization": f"Basic {encoded_credentials}",
@@ -87,12 +87,12 @@ class CatApiClient:
         """Invalidate the current access token to force re-authentication."""
         self._access_token = None
 
-    def _api_get(self, url: str) -> dict:
+    async def _api_get(self, url: str) -> dict:
         """Make an authenticated GET request to the CAT API."""
-        token = self._get_access_token()
+        token = await self._get_access_token()
         client = self._get_http_client()
 
-        response = client.get(
+        response = await client.get(
             url,
             headers={
                 "Authorization": f"Bearer {token}",
@@ -104,8 +104,8 @@ class CatApiClient:
         if response.status_code == 401:
             log.warning("Token expired, refreshing...")
             self.invalidate_token()
-            token = self._get_access_token()
-            response = client.get(
+            token = await self._get_access_token()
+            response = await client.get(
                 url,
                 headers={
                     "Authorization": f"Bearer {token}",
@@ -116,16 +116,16 @@ class CatApiClient:
         response.raise_for_status()
         return response.json()
 
-    def get_fleet_overview_sync(self) -> dict:
+    async def get_fleet_overview(self) -> dict:
         """Get overview of all equipment in the fleet."""
-        return self._api_get(FLEET_URL)
+        return await self._api_get(FLEET_URL)
 
-    def get_equipment_sync(self, make: str, model: str, serial: str) -> dict:
+    async def get_equipment(self, make: str, model: str, serial: str) -> dict:
         """Get detailed data for a specific piece of equipment."""
         url = f"{EQUIPMENT_URL}/{make}/{model}/{serial}"
-        return self._api_get(url)
+        return await self._api_get(url)
 
-    def get_equipment_data_sync(
+    async def get_equipment_data(
         self, make: str, model: str, serial: str
     ) -> EquipmentData | None:
         """
@@ -134,7 +134,7 @@ class CatApiClient:
         Returns None if the equipment is not found or data cannot be parsed.
         """
         try:
-            raw_data = self.get_equipment_sync(make, model, serial)
+            raw_data = await self.get_equipment(make, model, serial)
             return self._parse_equipment_data(raw_data, serial, make, model)
         except httpx.HTTPStatusError as e:
             log.error(f"HTTP error fetching equipment {serial}: {e}")

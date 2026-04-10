@@ -91,6 +91,20 @@
                     "x-required": true,
                     "description": "Specify a schedule to run this task.",
                     "x-position": 6
+                },
+                "dv-app-position": {
+                    "title": "Position",
+                    "x-name": "dv-app-position",
+                    "x-hidden": true,
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "x-required": false,
+                    "description": "Position of Application in UI Structure. Smaller numbers are closer to the top.",
+                    "default": 100,
+                    "x-position": 7,
+                    "minimum": 0
                 }
             },
             "additionalElements": true,
@@ -114,6 +128,118 @@
         "staging_config": {},
         "export_config_command": null,
         "run_command": null,
-        "lambda_arn": null
+        "lambda_arn": null,
+        "ui_schema": {
+            "displayString": "$config.app().APP_DISPLAY_NAME",
+            "hidden": "$config.app().hide_ui:boolean:false",
+            "position": "$config.app().position:number:50",
+            "icon": null,
+            "colour": null,
+            "defaultOpen": false,
+            "type": "uiApplication",
+            "name": "$config.app().APP_KEY",
+            "children": {
+                "engine_running": {
+                    "name": "engine_running",
+                    "type": "uiVariable",
+                    "displayString": "Engine Running",
+                    "showActivity": true,
+                    "position": 51,
+                    "hidden": false,
+                    "icon": "engine",
+                    "varType": "bool",
+                    "currentValue": "$tag.app().engine_running:boolean:null"
+                },
+                "engine_hours": {
+                    "name": "engine_hours",
+                    "type": "uiVariable",
+                    "displayString": "Engine Hours",
+                    "showActivity": true,
+                    "position": 52,
+                    "hidden": false,
+                    "units": "hrs",
+                    "icon": "clock",
+                    "varType": "float",
+                    "currentValue": "$tag.app().run_hours:number:null",
+                    "decPrecision": 1
+                },
+                "odometer": {
+                    "name": "odometer",
+                    "type": "uiVariable",
+                    "displayString": "Odometer",
+                    "showActivity": true,
+                    "position": 53,
+                    "hidden": false,
+                    "units": "km",
+                    "icon": "road",
+                    "varType": "float",
+                    "currentValue": "$tag.app().odometer_km:number:null",
+                    "decPrecision": 1
+                },
+                "fuel_level": {
+                    "name": "fuel_level",
+                    "type": "uiVariable",
+                    "displayString": "Fuel Level",
+                    "showActivity": true,
+                    "form": "radialGauge",
+                    "position": 54,
+                    "hidden": false,
+                    "units": "%",
+                    "icon": "gas-pump",
+                    "varType": "float",
+                    "currentValue": "$tag.app().fuel_level:number:null",
+                    "decPrecision": 0,
+                    "ranges": [
+                        {
+                            "min": 0,
+                            "max": 20,
+                            "colour": "red",
+                            "show_on_graph": true,
+                            "label": "Low"
+                        },
+                        {
+                            "min": 20,
+                            "max": 50,
+                            "colour": "orange",
+                            "show_on_graph": true,
+                            "label": "Medium"
+                        },
+                        {
+                            "min": 50,
+                            "max": 100,
+                            "colour": "green",
+                            "show_on_graph": true,
+                            "label": "Good"
+                        }
+                    ]
+                },
+                "fuel_used_24h": {
+                    "name": "fuel_used_24h",
+                    "type": "uiVariable",
+                    "displayString": "Fuel Used (24h)",
+                    "showActivity": true,
+                    "position": 55,
+                    "hidden": false,
+                    "units": "L",
+                    "icon": "gas-pump",
+                    "varType": "float",
+                    "currentValue": "$tag.app().fuel_used_24h:number:null",
+                    "decPrecision": 0
+                },
+                "cumulative_fuel": {
+                    "name": "cumulative_fuel",
+                    "type": "uiVariable",
+                    "displayString": "Cumulative Fuel",
+                    "showActivity": true,
+                    "position": 56,
+                    "hidden": false,
+                    "units": "L",
+                    "icon": "gas-pump",
+                    "varType": "float",
+                    "currentValue": "$tag.app().fuel_used_total:number:null",
+                    "decPrecision": 0
+                }
+            }
+        }
     }
 }

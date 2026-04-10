@@ -5,33 +5,29 @@ For cloud processors, the config schema is defined directly in doover_config.jso
 This module provides the export function required by the Doover CLI.
 """
 
-import json
 from pathlib import Path
 
-from pydoover import config, ui
-from pydoover.ui import Colour
-from pydoover.cloud.processor import ScheduleConfig, SubscriptionConfig
+from pydoover import config
+from pydoover.config import ApplicationPosition
+from pydoover.processor import ScheduleConfig
+
 
 class CatVisionlinkConfig(config.Schema):
     """CAT VisionLink configuration."""
 
-    def __init__(self):
+    hide_ui = config.Boolean("Hide UI", description="Hide the UI.", default=False)
 
-        self.hide_ui = config.Boolean("Hide UI", description="Hide the UI.", default=False)
+    cat_api_id = config.String("CAT API ID", description="The CAT API ID.")
+    cat_api_secret = config.String("CAT API Secret", description="The CAT API Secret.")
+    machine_make = config.String("Machine Make", description="The machine make.")
+    machine_model = config.String("Machine Model", description="The machine model.")
+    machine_serial = config.String("Machine Serial", description="The machine serial.")
 
-        self.cat_api_id = config.String("CAT API ID", description="The CAT API ID.")
-        self.cat_api_secret = config.String("CAT API Secret", description="The CAT API Secret.")
-        self.machine_make = config.String("Machine Make", description="The machine make.")
-        self.machine_model = config.String("Machine Model", description="The machine model.")
-        self.machine_serial = config.String("Machine Serial", description="The machine serial.")
-
-        self.schedule = ScheduleConfig()
+    schedule = ScheduleConfig()
+    position = ApplicationPosition()
 
 
 def export():
-    CatVisionlinkConfig().export(
+    CatVisionlinkConfig.export(
         Path(__file__).parents[2] / "doover_config.json", "cat_visionlink"
     )
-
-if __name__ == "__main__":
-    export()
