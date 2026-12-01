@@ -4,10 +4,10 @@
 
 **A Doover cloud processor for CAT VisionLink telematics integration**
 
-[![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](https://github.com/getdoover/cat_visionlink)
+[![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](https://github.com/getdoover/cat_telematics)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-[Getting Started](#getting-started) | [Configuration](#configuration) | [API Reference](#api-reference) | [Development](#development)
+[Getting Started](#getting-started) | [Configuration](#configuration) | [API Reference](#api-reference) | [Development](DEVELOPMENT.md)
 
 ## Overview
 
@@ -28,12 +28,13 @@ This Doover cloud processor integrates with the CAT VisionLink telematics API to
 
 | Setting | Description | Required |
 |---------|-------------|----------|
-| **Fetch Schedule** | Schedule for data fetching (e.g., `rate(30 minutes)`) | No (default: 30 min) |
-| **CAT API Client ID** | OAuth client ID for CAT VisionLink API | Yes |
-| **CAT API Client Secret** | OAuth client secret for CAT VisionLink API | Yes |
-| **Machine Make** | Equipment manufacturer (e.g., "CAT") | Yes |
-| **Machine Model** | Equipment model (e.g., "D11T", "789C") | Yes |
-| **Machine Serial Number** | Equipment serial number | Yes |
+| **CAT API ID** | OAuth client ID for the CAT VisionLink API | Yes |
+| **CAT API Secret** | OAuth client secret for the CAT VisionLink API | Yes |
+| **Machine Make** | Equipment manufacturer (e.g. "CAT") | Yes |
+| **Machine Model** | Equipment model (e.g. "D11T", "789C") | Yes |
+| **Machine Serial** | Equipment serial number | Yes |
+| **Schedule** | How often to fetch data from VisionLink | Yes |
+| **Hide UI** | Hide this app's UI on the device page | No (default: off) |
 
 <br/>
 
@@ -78,12 +79,14 @@ The API returns ISO 15143-compliant JSON with the following fields:
 
 | Element | Type | Description |
 |---------|------|-------------|
-| **Status Icon** | StatusIcon | Visual indicator of engine state |
 | **Engine Running** | Boolean | Engine on/off status |
 | **Engine Hours** | Numeric | Cumulative operating hours |
-| **Odometer** | Numeric | Distance in kilometers |
-| **Fuel Level** | Gauge | Fuel percentage with color ranges |
-| **Location** | Location | GPS coordinates (hidden) |
+| **Odometer** | Numeric | Distance in kilometres |
+| **Fuel Level** | Linear gauge | Fuel percentage with colour ranges |
+| **Fuel Used (24h)** | Numeric | Fuel used in the last 24 hours (L) |
+| **Cumulative Fuel** | Numeric | Total fuel used (L) |
+
+The machine's GPS position is written to the device's `location` channel.
 
 <br/>
 

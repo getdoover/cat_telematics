@@ -1,11 +1,11 @@
-from pydoover.tags import Tag, Tags
+from pydoover import tags
 
 
-class CatVisionlinkTags(Tags):
-    engine_running = Tag("boolean", default=None)
-    run_hours = Tag("number", default=None)
-    odometer_km = Tag("number", default=None)
-    fuel_percent = Tag("number", default=None)
-    fuel_level = Tag("number", default=None)
-    fuel_used_24h = Tag("number", default=None)
-    fuel_used_total = Tag("number", default=None)
+class CatVisionlinkTags(tags.Tags):
+    engine_running = tags.Boolean(default=None)
+    run_hours = tags.Number(default=None)
+    odometer_km = tags.Number(default=None)
+    fuel_percent = tags.Number(default=None)
+    fuel_level = tags.Number(default=None)
+    fuel_used_24h = tags.Number(default=None)
+    fuel_used_total = tags.Number(default=None)

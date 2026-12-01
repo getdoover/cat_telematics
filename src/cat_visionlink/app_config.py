@@ -1,8 +1,8 @@
-"""
-Configuration export for CAT VisionLink processor.
+"""Installation configuration for the CAT VisionLink processor.
 
-For cloud processors, the config schema is defined directly in doover_config.json.
-This module provides the export function required by the Doover CLI.
+This class is the source of truth for the config schema. `doover app publish`
+generates the JSON schema from it at publish time; it is not committed to
+doover_config.json.
 """
 
 from pathlib import Path

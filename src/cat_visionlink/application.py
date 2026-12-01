@@ -8,9 +8,8 @@ CAT VisionLink API and updates the device UI.
 import logging
 from datetime import timedelta
 
+from pydoover.models import DeploymentEvent, MessageCreateEvent, ScheduleEvent
 from pydoover.processor import Application
-from pydoover.models import MessageCreateEvent, DeploymentEvent, ScheduleEvent
-from pydoover.ui import ApplicationVariant
 
 from .app_config import CatVisionlinkConfig
 from .app_tags import CatVisionlinkTags

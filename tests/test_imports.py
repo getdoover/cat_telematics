@@ -15,8 +15,9 @@ def test_import_processor():
 
 
 def test_import_ui():
-    from cat_visionlink.app_ui import CatVisionlinkUI
     from pydoover.ui import UI
+
+    from cat_visionlink.app_ui import CatVisionlinkUI
 
     assert issubclass(CatVisionlinkUI, UI)
 

@@ -130,7 +130,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "httpx", specifier = ">=0.28.0" },
-    { name = "pydoover", git = "https://github.com/getdoover/pydoover" },
+    { name = "pydoover", specifier = ">=1.18.8" },
 ]
 
 [package.metadata.requires-dev]
@@ -455,11 +455,15 @@ wheels = [
 
 [[package]]
 name = "pydoover"
-version = "1.0.0a7"
-source = { git = "https://github.com/getdoover/pydoover#58a95c63d00144b928d928d5f7b385290485d561" }
+version = "1.18.8"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
     { name = "httpx" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/80/3a/00720cfd6c5db1b6fa17a6754ff2e1db283f2d0393763fc58bb297b014b5/pydoover-1.18.8.tar.gz", hash = "sha256:3e16ce3dbc03a3446a312128caf10df9e531005c777fcb82f7e6f2b243f6f652", size = 657359, upload-time = "2026-11-18T05:29:40.939Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e9/db/93565f5a7cc2e258e2b7c97645916992718580a07d1bcedc02bccd527c1d/pydoover-1.18.8-py3-none-any.whl", hash = "sha256:7e966f7e06901cb51cfbfcf721dff86622b9598b799bb0d9620b50a3ede866db", size = 353016, upload-time = "2026-11-18T05:29:39.587Z" },
 ]
 
 [[package]]
